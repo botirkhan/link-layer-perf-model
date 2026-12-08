@@ -2,7 +2,7 @@
  "sim": "Vivado xsim",
  "cycles": 20000,
  "seeds": 3,
- "wall_s": 255.7,
+ "wall_s": 338.4,
  "csr": {
   "ok": true,
   "checks": 15,
@@ -15,7 +15,7 @@
    "seed": 1,
    "ok": true,
    "errors": [],
-   "sim_s": 2.67,
+   "sim_s": 3.23,
    "model": {
     "cfg": {
      "rb_depth": 8,
@@ -65,7 +65,7 @@
    "seed": 1,
    "ok": true,
    "errors": [],
-   "sim_s": 2.89,
+   "sim_s": 3.25,
    "model": {
     "cfg": {
      "rb_depth": 32,
@@ -115,7 +115,7 @@
    "seed": 1,
    "ok": true,
    "errors": [],
-   "sim_s": 2.94,
+   "sim_s": 3.16,
    "model": {
     "cfg": {
      "rb_depth": 4,
@@ -165,7 +165,7 @@
    "seed": 1,
    "ok": true,
    "errors": [],
-   "sim_s": 2.93,
+   "sim_s": 3.18,
    "model": {
     "cfg": {
      "rb_depth": 32,
@@ -215,7 +215,7 @@
    "seed": 1,
    "ok": true,
    "errors": [],
-   "sim_s": 3.05,
+   "sim_s": 3.21,
    "model": {
     "cfg": {
      "rb_depth": 32,
@@ -265,7 +265,7 @@
    "seed": 1,
    "ok": true,
    "errors": [],
-   "sim_s": 2.88,
+   "sim_s": 3.2,
    "model": {
     "cfg": {
      "rb_depth": 16,
@@ -315,7 +315,7 @@
    "seed": 1,
    "ok": true,
    "errors": [],
-   "sim_s": 2.73,
+   "sim_s": 3.18,
    "model": {
     "cfg": {
      "rb_depth": 16,
@@ -365,7 +365,7 @@
    "seed": 2,
    "ok": true,
    "errors": [],
-   "sim_s": 2.77,
+   "sim_s": 3.23,
    "model": {
     "cfg": {
      "rb_depth": 16,
@@ -415,7 +415,7 @@
    "seed": 3,
    "ok": true,
    "errors": [],
-   "sim_s": 2.92,
+   "sim_s": 3.19,
    "model": {
     "cfg": {
      "rb_depth": 16,
@@ -465,7 +465,7 @@
    "seed": 1,
    "ok": true,
    "errors": [],
-   "sim_s": 2.93,
+   "sim_s": 3.22,
    "model": {
     "cfg": {
      "rb_depth": 8,
@@ -515,7 +515,7 @@
    "seed": 2,
    "ok": true,
    "errors": [],
-   "sim_s": 2.68,
+   "sim_s": 3.18,
    "model": {
     "cfg": {
      "rb_depth": 8,
@@ -565,7 +565,7 @@
    "seed": 3,
    "ok": true,
    "errors": [],
-   "sim_s": 2.64,
+   "sim_s": 3.14,
    "model": {
     "cfg": {
      "rb_depth": 8,
@@ -615,7 +615,7 @@
    "seed": 1,
    "ok": true,
    "errors": [],
-   "sim_s": 2.82,
+   "sim_s": 3.23,
    "model": {
     "cfg": {
      "rb_depth": 8,
@@ -665,7 +665,7 @@
    "seed": 2,
    "ok": true,
    "errors": [],
-   "sim_s": 2.91,
+   "sim_s": 3.1,
    "model": {
     "cfg": {
      "rb_depth": 8,
@@ -715,7 +715,7 @@
    "seed": 3,
    "ok": true,
    "errors": [],
-   "sim_s": 2.62,
+   "sim_s": 3.12,
    "model": {
     "cfg": {
      "rb_depth": 8,
@@ -765,7 +765,7 @@
    "seed": 1,
    "ok": true,
    "errors": [],
-   "sim_s": 2.72,
+   "sim_s": 3.26,
    "model": {
     "cfg": {
      "rb_depth": 64,
@@ -815,7 +815,7 @@
    "seed": 2,
    "ok": true,
    "errors": [],
-   "sim_s": 2.72,
+   "sim_s": 3.17,
    "model": {
     "cfg": {
      "rb_depth": 64,
@@ -865,7 +865,7 @@
    "seed": 3,
    "ok": true,
    "errors": [],
-   "sim_s": 2.74,
+   "sim_s": 3.15,
    "model": {
     "cfg": {
      "rb_depth": 64,
@@ -930,7 +930,7 @@
      "lat_sum: rtl 0 model 53328",
      "lat_max: rtl 0 model 6"
     ],
-    "sim_s": 2.51,
+    "sim_s": 3.13,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -992,7 +992,7 @@
      "lat_sum: rtl 0 model 55398",
      "lat_max: rtl 0 model 6"
     ],
-    "sim_s": 2.64,
+    "sim_s": 3.15,
     "model": {
      "cfg": {
       "rb_depth": 32,
@@ -1055,7 +1055,7 @@
      "lat_max: rtl 0 model 8",
      "q_max: rtl 1 model 11"
     ],
-    "sim_s": 2.64,
+    "sim_s": 3.13,
     "model": {
      "cfg": {
       "rb_depth": 16,
@@ -1118,7 +1118,7 @@
      "tx_stall: rtl 20000 model 16259",
      "lat_sum: rtl 0 model 85685"
     ],
-    "sim_s": 2.64,
+    "sim_s": 3.03,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -1180,7 +1180,7 @@
      "lat_sum: rtl 0 model 22062",
      "lat_max: rtl 0 model 6"
     ],
-    "sim_s": 2.62,
+    "sim_s": 3.08,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -1232,7 +1232,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.64,
+    "sim_s": 3.21,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -1282,7 +1282,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.7,
+    "sim_s": 3.25,
     "model": {
      "cfg": {
       "rb_depth": 32,
@@ -1332,7 +1332,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.72,
+    "sim_s": 3.23,
     "model": {
      "cfg": {
       "rb_depth": 16,
@@ -1395,7 +1395,7 @@
      "tx_stall: rtl 20000 model 16259",
      "lat_sum: rtl 0 model 85685"
     ],
-    "sim_s": 2.64,
+    "sim_s": 3.07,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -1454,7 +1454,7 @@
      "tx_stall: rtl 16302 model 16323",
      "lat_sum: rtl 22188 model 22062"
     ],
-    "sim_s": 2.85,
+    "sim_s": 3.15,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -1517,7 +1517,7 @@
      "lat_sum: rtl 0 model 53328",
      "lat_max: rtl 0 model 6"
     ],
-    "sim_s": 2.59,
+    "sim_s": 3.12,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -1578,7 +1578,7 @@
      "lat_sum: rtl 0 model 55398",
      "lat_max: rtl 0 model 6"
     ],
-    "sim_s": 2.78,
+    "sim_s": 3.1,
     "model": {
      "cfg": {
       "rb_depth": 32,
@@ -1639,7 +1639,7 @@
      "lat_sum: rtl 0 model 53336",
      "lat_max: rtl 0 model 8"
     ],
-    "sim_s": 2.62,
+    "sim_s": 3.08,
     "model": {
      "cfg": {
       "rb_depth": 16,
@@ -1702,7 +1702,7 @@
      "tx_stall: rtl 20000 model 16259",
      "lat_sum: rtl 0 model 85685"
     ],
-    "sim_s": 2.75,
+    "sim_s": 3.14,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -1763,7 +1763,7 @@
      "lat_sum: rtl 0 model 22062",
      "lat_max: rtl 0 model 6"
     ],
-    "sim_s": 2.64,
+    "sim_s": 3.13,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -1824,7 +1824,7 @@
      "tx_stall: rtl 11185 model 11112",
      "lat_sum: rtl 52896 model 53328"
     ],
-    "sim_s": 2.67,
+    "sim_s": 3.23,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -1883,7 +1883,7 @@
      "tx_stall: rtl 11145 model 10771",
      "lat_sum: rtl 53130 model 55398"
     ],
-    "sim_s": 2.7,
+    "sim_s": 3.17,
     "model": {
      "cfg": {
       "rb_depth": 32,
@@ -1937,7 +1937,7 @@
      "replay_tmo: rtl 148 model 0",
      "ack_sent: rtl 2371 model 2223"
     ],
-    "sim_s": 2.72,
+    "sim_s": 3.22,
     "model": {
      "cfg": {
       "rb_depth": 16,
@@ -2000,7 +2000,7 @@
      "tx_stall: rtl 16091 model 16259",
      "lat_sum: rtl 85598 model 85685"
     ],
-    "sim_s": 2.64,
+    "sim_s": 3.11,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -2059,7 +2059,7 @@
      "tx_stall: rtl 16006 model 16323",
      "lat_sum: rtl 23964 model 22062"
     ],
-    "sim_s": 2.69,
+    "sim_s": 3.12,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -2111,7 +2111,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.63,
+    "sim_s": 3.23,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -2161,7 +2161,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.74,
+    "sim_s": 3.3,
     "model": {
      "cfg": {
       "rb_depth": 32,
@@ -2211,7 +2211,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.73,
+    "sim_s": 3.21,
     "model": {
      "cfg": {
       "rb_depth": 16,
@@ -2274,7 +2274,7 @@
      "tx_stall: rtl 17880 model 16259",
      "lat_sum: rtl 119866 model 85685"
     ],
-    "sim_s": 2.64,
+    "sim_s": 3.15,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -2324,7 +2324,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.76,
+    "sim_s": 3.18,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -2376,7 +2376,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.58,
+    "sim_s": 3.19,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -2434,7 +2434,7 @@
      "tx_stall: rtl 9500 model 10771",
      "lat_sum: rtl 63000 model 55398"
     ],
-    "sim_s": 2.69,
+    "sim_s": 3.24,
     "model": {
      "cfg": {
       "rb_depth": 32,
@@ -2484,7 +2484,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.71,
+    "sim_s": 3.16,
     "model": {
      "cfg": {
       "rb_depth": 16,
@@ -2534,7 +2534,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.69,
+    "sim_s": 3.16,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -2584,7 +2584,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.66,
+    "sim_s": 3.13,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -2636,7 +2636,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.65,
+    "sim_s": 3.19,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -2686,7 +2686,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.7,
+    "sim_s": 3.2,
     "model": {
      "cfg": {
       "rb_depth": 32,
@@ -2736,7 +2736,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.83,
+    "sim_s": 3.26,
     "model": {
      "cfg": {
       "rb_depth": 16,
@@ -2799,7 +2799,7 @@
      "tx_stall: rtl 14360 model 16259",
      "lat_sum: rtl 56440 model 85685"
     ],
-    "sim_s": 2.66,
+    "sim_s": 3.19,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -2849,7 +2849,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.68,
+    "sim_s": 3.17,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -2901,7 +2901,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.72,
+    "sim_s": 3.19,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -2951,7 +2951,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.68,
+    "sim_s": 3.23,
     "model": {
      "cfg": {
       "rb_depth": 32,
@@ -3001,7 +3001,7 @@
     "seed": 1,
     "ok": true,
     "errors": [],
-    "sim_s": 2.7,
+    "sim_s": 3.24,
     "model": {
      "cfg": {
       "rb_depth": 16,
@@ -3064,7 +3064,7 @@
      "rx_dw: rtl 4844 model 9353",
      "tx_stall: rtl 20000 model 16259"
     ],
-    "sim_s": 2.66,
+    "sim_s": 3.12,
     "model": {
      "cfg": {
       "rb_depth": 8,
@@ -3127,7 +3127,7 @@
      "lat_sum: rtl 10694880 model 22062",
      "lat_max: rtl 10760 model 6"
     ],
-    "sim_s": 2.68,
+    "sim_s": 3.09,
     "model": {
      "cfg": {
       "rb_depth": 8,

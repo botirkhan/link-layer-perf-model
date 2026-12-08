@@ -1,6 +1,6 @@
 # Mutation results
 
-Each bug from `rtl/pcie_dll.sv` is compiled in with `-d BUG_...` and run on the configs `rb_limited`, `data_credits`, `slow_drain`, `ber_dllp_loss`, `ack_blackout` (1 seed(s) each for error configs). A mutant is *caught* when at least one run no longer matches the model.
+Each bug from `rtl/pcie_dll.sv` is compiled in with `-d BUG_...` and run on the configs `rb_limited`, `data_credits`, `slow_drain`, `ber_dllp_loss`, `ack_blackout` (1 seed(s) each for error configs). A mutant is *caught* when at least one run no longer matches the model, and every run used the requested configuration (the TB echoes it).
 
 | Mutant | What it breaks | Caught | Runs that differ | Example difference |
 |---|---|:-:|---:|---|
