@@ -1,6 +1,6 @@
 // tb_csr.sv - directed APB3 checks for dll_perf_csr (CSR-1, CSR-2, CSR-4).
 // All stimulus is driven from a posedge-clocked sequencer so xsim and
-// Verilator --timing behave the same. Prints "CSR_RESULT checks=N fails=M".
+// the Verilator --timing build behave the same. Prints "CSR_RESULT checks=N fails=M".
 `timescale 1ns/1ps
 module tb_csr;
   localparam int NCNT = 4;

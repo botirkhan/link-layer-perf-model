@@ -25,10 +25,13 @@ module tb_link_perf #(
   localparam int RING = 64;
 
   // ---------------- run configuration
-  int unsigned lat = 4, ch = 127, cd = 2047, drain = 1, tlen = 4;
-  int unsigned ber = 0, dber = 0, seed = 1, warm = 2000, ncyc = 20000;
+  // Defaults are assigned inside the initial block, not as declaration
+  // initializers: Verilator may run those after this block and undo the plusargs.
+  int unsigned lat, ch, cd, drain, tlen, ber, dber, seed, warm, ncyc;
   int pa;   // $value$plusargs return value (unused)
   initial begin
+    lat = 4; ch = 127; cd = 2047; drain = 1; tlen = 4;
+    ber = 0; dber = 0; seed = 1; warm = 2000; ncyc = 20000;
     pa = $value$plusargs("LAT=%d", lat);
     pa = $value$plusargs("CH=%d", ch);
     pa = $value$plusargs("CD=%d", cd);
@@ -322,10 +325,11 @@ module tb_link_perf #(
   always_ff @(posedge clk) begin
     if (rst_n && in_rd && penable) rd_val[rd_i] <= prdata;
     if (rst_n && cyc == t_end + 2 + 2 * NRD) begin
-      $display("PERF_RESULT id=%0h cfg=%0h ctrl=%0d tx_new=%0d tx_beats=%0d replay_nak=%0d replay_tmo=%0d rollover=%0d dllp_err=%0d rx_good=%0d rx_bad_lcrc=%0d nak_sent=%0d ack_sent=%0d rx_dw=%0d tx_stall=%0d cycles=%0d lat_sum=%0d lat_max=%0d rx_overflow=%0d order_err=%0d q_max=%0d",
+      $display("PERF_RESULT id=%0h cfg=%0h ctrl=%0d tx_new=%0d tx_beats=%0d replay_nak=%0d replay_tmo=%0d rollover=%0d dllp_err=%0d rx_good=%0d rx_bad_lcrc=%0d nak_sent=%0d ack_sent=%0d rx_dw=%0d tx_stall=%0d cycles=%0d lat_sum=%0d lat_max=%0d rx_overflow=%0d order_err=%0d q_max=%0d cfg_lat=%0d cfg_ch=%0d cfg_cd=%0d cfg_drain=%0d cfg_len=%0d cfg_ber=%0d cfg_dber=%0d cfg_seed=%0d cfg_warm=%0d cfg_cyc=%0d",
                rd_val[0], rd_val[1], rd_val[2], rd_val[3], rd_val[4], rd_val[5], rd_val[6], rd_val[7],
                rd_val[8], rd_val[9], rd_val[10], rd_val[11], rd_val[12], rd_val[13], rd_val[14], rd_val[15],
-               lat_sum, lat_max, rx_overflow, order_err, q_max);
+               lat_sum, lat_max, rx_overflow, order_err, q_max,
+               lat, ch, cd, drain, tlen, ber, dber, seed, warm, ncyc);
       $finish;
     end
   end

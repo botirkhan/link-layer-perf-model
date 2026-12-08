@@ -219,6 +219,12 @@ def compare(c: Config, rtl: dict | None):
     if rtl is None:
         return mj, ["no PERF_RESULT line (simulation failed or hung)"]
     errs = []
+    # the TB echoes the run configuration it actually used; a difference means
+    # the plusargs did not reach the simulation (an infrastructure error, not a DUT bug)
+    for k, v in plusargs(c).items():
+        got = rtl.get("cfg_" + ("len" if k == "LEN" else k.lower()))
+        if got is None or int(got) != v:
+            return mj, [f"CONFIG: TB ran with {k}={got}, requested {v}"]
     want_cfg = (c.rb_depth << 24) | (c.ack_latency << 16) | c.replay_timeout
     if int(rtl["id"], 16) != 0x4C4C0100:
         errs.append(f"ID {rtl['id']}")
@@ -233,6 +239,18 @@ def compare(c: Config, rtl: dict | None):
     if model.rx_overflow or model.order_err:
         errs.append("model itself reports overflow/order errors")
     return mj, errs
+
+
+INFRA_ERR = ("CONFIG:", "no PERF_RESULT", "compile failed", "elaboration")
+
+
+def infra_error(r):
+    return any(e.startswith(INFRA_ERR) for e in r["errors"])
+
+
+def caught(runs):
+    """A mutant counts as caught only by a real counter/check difference."""
+    return any(not r["ok"] for r in runs) and not any(infra_error(r) for r in runs)
 
 
 def run_variant(sim, variant, jobs, workers):
@@ -318,21 +336,21 @@ def write_reports(clean, mutants, args, wall, csr):
         ml = ["# Mutation results", "",
               "Each bug from `rtl/pcie_dll.sv` is compiled in with `-d BUG_...` and run on the configs "
               f"{', '.join('`' + c + '`' for c in MUTANT_CONFIGS)} ({args.mutant_seeds} seed(s) each for error configs). "
-              "A mutant is *caught* when at least one run no longer matches the model.", "",
+              "A mutant is *caught* when at least one run no longer matches the model, and every run used the requested configuration (the TB echoes it).", "",
               "| Mutant | What it breaks | Caught | Runs that differ | Example difference |", "|---|---|:-:|---:|---|"]
         for v, runs in mutants.items():
             nbad = sum(not r["ok"] for r in runs)
             ex = next((r for r in runs if not r["ok"]), None)
             exs = f"{ex['config']}: {ex['errors'][0]}" if ex else ""
-            ml.append(f"| `{v}` | {MUTANTS[v]} | {'yes' if nbad else '**no**'} | {nbad} / {len(runs)} | {exs} |")
+            ml.append(f"| `{v}` | {MUTANTS[v]} | {'yes' if caught(runs) else '**no**'} | {nbad} / {len(runs)} | {exs} |")
         (docs / "mutation_results.md").write_text("\n".join(ml) + "\n", encoding="utf-8")
 
     cases = [("csr.directed_apb", csr["ok"], "" if csr["ok"] else f"{csr['fails']} CSR checks failed")]
     for r in clean:
         cases.append((f"clean.{r['config']}.s{r['seed']}", r["ok"], "; ".join(r["errors"])))
     for v, runs in mutants.items():
-        caught = any(not r["ok"] for r in runs)
-        cases.append((f"mutant.{v}", caught, "" if caught else "mutant not detected"))
+        hit = caught(runs)
+        cases.append((f"mutant.{v}", hit, "" if hit else "mutant not detected (or infrastructure error)"))
     x = [f'<testsuite name="link-perf-crosscheck" tests="{len(cases)}" '
          f'failures="{sum(not ok for _, ok, _ in cases)}">']
     for n, ok, msg in cases:
@@ -370,9 +388,12 @@ def main():
         res = run_variant(sim, args.variant, jobs_for(names, args.seeds if args.variant == "clean"
                                                      else args.mutant_seeds, args.cycles), args.workers)
         passed = all(r["ok"] for r in res)
+        infra = [r for r in res if infra_error(r)]
         print(f"[run] {args.variant}: {'all runs match the model' if passed else 'mismatch detected'}")
         want = args.expect or ("pass" if args.variant == "clean" else "fail")
-        ok = passed if want == "pass" else not passed
+        ok = (passed if want == "pass" else caught(res)) and not infra
+        if infra:
+            print(f"[run] INFRASTRUCTURE ERROR in {len(infra)} run(s): {infra[0]['errors'][0]}")
         print(f"[run] expected {want}: {'OK' if ok else 'UNEXPECTED'}")
         sys.exit(0 if ok else 1)
 
@@ -383,12 +404,12 @@ def main():
         for v in MUTANTS:
             mutants[v] = run_variant(sim, v, jobs_for(MUTANT_CONFIGS, args.mutant_seeds, args.cycles),
                                      args.workers)
-            print(f"[run] {v}: {'CAUGHT' if any(not r['ok'] for r in mutants[v]) else 'NOT CAUGHT'}")
+            print(f"[run] {v}: {'CAUGHT' if caught(mutants[v]) else 'NOT CAUGHT'}")
     wall = time.time() - t0
     write_reports(clean, mutants, args, wall, csr)
-    ok = csr["ok"] and all(r["ok"] for r in clean) and all(any(not r["ok"] for r in rs) for rs in mutants.values())
+    ok = csr["ok"] and all(r["ok"] for r in clean) and all(caught(rs) for rs in mutants.values())
     print(f"[run] clean {sum(r['ok'] for r in clean)}/{len(clean)} match; mutants caught "
-          f"{sum(any(not r['ok'] for r in rs) for rs in mutants.values())}/{len(mutants)}; "
+          f"{sum(caught(rs) for rs in mutants.values())}/{len(mutants)}; "
           f"{'PASS' if ok else 'FAIL'} ({wall:.0f} s)")
     sys.exit(0 if ok else 1)
 
