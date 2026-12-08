@@ -25,23 +25,23 @@ module tb_link_perf #(
   localparam int RING = 64;
 
   // ---------------- run configuration
-  // Defaults are assigned inside the initial block, not as declaration
-  // initializers: Verilator may run those after this block and undo the plusargs.
+  // `if (!$value$plusargs(...)) default` keeps the call's result in use, so no
+  // simulator can optimise the plusarg read away (Verilator dropped the
+  // `x = $value$plusargs(...)` form when x was never read).
   int unsigned lat, ch, cd, drain, tlen, ber, dber, seed, warm, ncyc;
-  int pa;   // $value$plusargs return value (unused)
   initial begin
-    lat = 4; ch = 127; cd = 2047; drain = 1; tlen = 4;
-    ber = 0; dber = 0; seed = 1; warm = 2000; ncyc = 20000;
-    pa = $value$plusargs("LAT=%d", lat);
-    pa = $value$plusargs("CH=%d", ch);
-    pa = $value$plusargs("CD=%d", cd);
-    pa = $value$plusargs("DRAIN=%d", drain);
-    pa = $value$plusargs("LEN=%d", tlen);
-    pa = $value$plusargs("BER=%d", ber);
-    pa = $value$plusargs("DBER=%d", dber);
-    pa = $value$plusargs("SEED=%d", seed);
-    pa = $value$plusargs("WARM=%d", warm);
-    pa = $value$plusargs("CYC=%d", ncyc);
+    if (!$value$plusargs("LAT=%d", lat))     lat   = 4;
+    if (!$value$plusargs("CH=%d", ch))       ch    = 127;
+    if (!$value$plusargs("CD=%d", cd))       cd    = 2047;
+    if (!$value$plusargs("DRAIN=%d", drain)) drain = 1;
+    if (!$value$plusargs("LEN=%d", tlen))    tlen  = 4;
+    if (!$value$plusargs("BER=%d", ber))     ber   = 0;
+    if (!$value$plusargs("DBER=%d", dber))   dber  = 0;
+    if (!$value$plusargs("SEED=%d", seed))   seed  = 1;
+    if (!$value$plusargs("WARM=%d", warm))   warm  = 2000;
+    if (!$value$plusargs("CYC=%d", ncyc))    ncyc  = 20000;
+    $display("TB_CONFIG LAT=%0d CH=%0d CD=%0d DRAIN=%0d LEN=%0d BER=%0d DBER=%0d SEED=%0d WARM=%0d CYC=%0d",
+             lat, ch, cd, drain, tlen, ber, dber, seed, warm, ncyc);
   end
 
   function automatic logic [31:0] mix32(input logic [31:0] x);
