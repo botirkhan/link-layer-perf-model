@@ -1,0 +1,73 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest matplotlib
+      - name: Model self-checks + spec traceability
+        run: pytest -q tests
+      - name: Quick design-space sweep
+        run: python scripts/sweep.py --quick
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sweep-quick
+          path: |
+            docs/sweep_results.md
+            docs/plots/
+            reports/sweep.csv
+
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verilator
+        run: sudo apt-get update && sudo apt-get install -y verilator
+      - name: Lint RTL (-Wall)
+        run: |
+          verilator --version
+          verilator --lint-only -Wall -Wno-fatal --top-module pcie_dll rtl/pcie_dll.sv 2>&1 | tee lint_dll.log
+          verilator --lint-only -Wall -Wno-fatal --top-module dll_perf_csr rtl/dll_perf_csr.sv 2>&1 | tee lint_csr.log
+          echo "warnings: $(cat lint_*.log | grep -c '%Warning' || true)"
+          ! grep -q '%Error' lint_*.log
+
+  crosscheck:
+    needs: model
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { variant: clean,                 expect: pass }
+          - { variant: BUG_LCRC_NO_SEQ,       expect: fail }
+          - { variant: BUG_REPLAY_SKIP,       expect: fail }
+          - { variant: BUG_PURGE_OFF_BY_ONE,  expect: fail }
+          - { variant: BUG_TIMER_NO_RESET,    expect: fail }
+          - { variant: BUG_NAK_IGNORED,       expect: fail }
+          - { variant: BUG_CREDIT_OFF_BY_ONE, expect: fail }
+          - { variant: BUG_RX_LCRC_IGNORED,   expect: fail }
+          - { variant: BUG_RX_DUP_DELIVER,    expect: fail }
+    name: model vs RTL, verilator (${{ matrix.variant }}, expect ${{ matrix.expect }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install Verilator
+        run: sudo apt-get update && sudo apt-get install -y verilator
+      - name: Cross-check
+        run: |
+          python scripts/run_regression.py --sim verilator --variant ${{ matrix.variant }} \
+            --expect ${{ matrix.expect }} --seeds 2 --mutant-seeds 1 --cycles 8000 --workers 4
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.variant }}
+          path: build/sim/**/*.log

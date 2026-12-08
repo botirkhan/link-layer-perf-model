@@ -1,0 +1,29 @@
+<testsuite name="link-perf-crosscheck" tests="27" failures="0">
+  <testcase name="csr.directed_apb"></testcase>
+  <testcase name="clean.rb_limited.s1"></testcase>
+  <testcase name="clean.rb_sized.s1"></testcase>
+  <testcase name="clean.short_ack.s1"></testcase>
+  <testcase name="clean.hdr_credits.s1"></testcase>
+  <testcase name="clean.data_credits.s1"></testcase>
+  <testcase name="clean.slow_drain.s1"></testcase>
+  <testcase name="clean.ber_2pct.s1"></testcase>
+  <testcase name="clean.ber_2pct.s2"></testcase>
+  <testcase name="clean.ber_2pct.s3"></testcase>
+  <testcase name="clean.ber_dllp_loss.s1"></testcase>
+  <testcase name="clean.ber_dllp_loss.s2"></testcase>
+  <testcase name="clean.ber_dllp_loss.s3"></testcase>
+  <testcase name="clean.ack_blackout.s1"></testcase>
+  <testcase name="clean.ack_blackout.s2"></testcase>
+  <testcase name="clean.ack_blackout.s3"></testcase>
+  <testcase name="clean.long_link.s1"></testcase>
+  <testcase name="clean.long_link.s2"></testcase>
+  <testcase name="clean.long_link.s3"></testcase>
+  <testcase name="mutant.BUG_LCRC_NO_SEQ"></testcase>
+  <testcase name="mutant.BUG_REPLAY_SKIP"></testcase>
+  <testcase name="mutant.BUG_PURGE_OFF_BY_ONE"></testcase>
+  <testcase name="mutant.BUG_TIMER_NO_RESET"></testcase>
+  <testcase name="mutant.BUG_NAK_IGNORED"></testcase>
+  <testcase name="mutant.BUG_CREDIT_OFF_BY_ONE"></testcase>
+  <testcase name="mutant.BUG_RX_LCRC_IGNORED"></testcase>
+  <testcase name="mutant.BUG_RX_DUP_DELIVER"></testcase>
+</testsuite>
